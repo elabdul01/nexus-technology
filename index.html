@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B14">
+    <title>NEXUS | The Universal Digital Layer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="intro-screen">
+        <div class="nexus-orb">
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+            <div class="orb-core"></div>
+        </div>
+
+        <h1 class="intro-title">NEXUS</h1>
+        <p class="intro-subtitle">YOUR WORLD. CONNECTED.</p>
+
+        <div class="loading-line">
+            <div class="loading-progress"></div>
+        </div>
+
+        <p class="loading-text">INITIALIZING DIGITAL CORE...</p>
+    </div>
+
+<!-- NEXUS IDENTITY SCREEN -->
+
+<section id="auth-screen" class="hidden">
+
+    <div class="auth-logo">✧ NEXUS</div>
+
+    <div class="auth-orb">
+        <div class="auth-orb-core"></div>
+    </div>
+
+    <h1 id="auth-heading">Welcome Back</h1>
+
+    <p id="auth-description">
+        Enter your digital world.
+    </p>
+
+    <div class="auth-tabs">
+        <button id="login-tab" class="active-tab">
+            Sign In
+        </button>
+
+        <button id="register-tab">
+            Create Account
+        </button>
+    </div>
+
+    <form id="auth-form">
+
+        <div id="name-field" class="auth-field hidden">
+            <label>Your Name</label>
+            <input
+                type="text"
+                id="user-name"
+                placeholder="Enter your name"
+                autocomplete="name"
+            >
+        </div>
+
+        <div class="auth-field">
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="user-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <div class="auth-field">
+            <label>Password</label>
+            <input
+                type="password"
+                id="user-password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <button type="button" id="show-password">
+            Show Password
+        </button>
+
+        <button type="submit" class="auth-submit">
+            ENTER NEXUS
+        </button>
+
+    </form>
+
+    <p id="auth-message"></p>
+
+    <p class="auth-footer">
+        YOUR WORLD. YOUR IDENTITY. YOUR NEXUS.
+    </p>
+
+</section>
+
+    <main id="app-screen" class="hidden">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">✧</span>
+                <span>NEXUS</span>
+            </div>
+            <span class="system-status">● SYSTEM ONLINE</span>
+        </header>
+
+        <section class="welcome">
+            <p>WELCOME TO YOUR DIGITAL WORLD</p>
+            <h1>One world.<br><span>Connected.</span></h1>
+            <p class="welcome-description">
+                Your devices, applications and digital life,
+                working together.
+            </p>
+        </section>
+
+        <section class="core-section">
+            <div class="nexus-orb dashboard-orb">
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+                <div class="orb-core"></div>
+            </div>
+            <p class="core-label">NEXUS CORE</p>
+            <p class="core-status">READY TO CONNECT</p>
+        </section>
+
+        <section class="feature-grid">
+
+            <div class="feature-card">
+                <span>▣</span>
+                <h3>My Devices</h3>
+                <p>Manage your devices</p>
+            </div>
+
+            <div class="feature-card">
+                <span>⌘</span>
+                <h3>Connect</h3>
+                <p>Connect your services</p>
+            </div>
+
+            <div class="feature-card">
+                <span>◈</span>
+                <h3>Command</h3>
+                <p>Control your digital world</p>
+            </div>
+
+            <div class="feature-card">
+                <span>⬡</span>
+                <h3>Identity</h3>
+                <p>Manage your security</p>
+            </div>
+
+        </section>
+
+<!-- NEXUS DEVICE LINK -->
+
+<section class="device-section" id="device-link">
+
+    <div class="section-heading">
+        <span class="section-tag">NEXUS CONNECTIVITY</span>
+        <h2>Device Link</h2>
+        <p>Bring your digital devices together.</p>
+    </div>
+
+    <div class="device-summary">
+        <div>
+            <span class="summary-number" id="device-count">0</span>
+            <p>Connected Devices</p>
+        </div>
+        <div class="connection-indicator">
+            <span class="online-dot"></span>
+            LOCAL SYSTEM
+        </div>
+    </div>
+
+    <div class="device-form">
+
+        <h3>Add a New Device</h3>
+
+        <label for="device-name">Device Name</label>
+        <input
+            type="text"
+            id="device-name"
+            placeholder="e.g. My Samsung Phone"
+        >
+
+        <label for="device-type">Device Category</label>
+        <select id="device-type">
+            <option value="Smartphone">Smartphone</option>
+            <option value="Computer">Computer</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Smartwatch">Smartwatch</option>
+            <option value="Smart Device">Other Smart Device</option>
+        </select>
+
+        <button id="add-device-btn" type="button">
+            + ADD DEVICE
+        </button>
+
+        <p id="device-message"></p>
+
+    </div>
+
+    <div class="device-list-section">
+        <h3>My Devices</h3>
+
+        <div id="device-list">
+            <div class="empty-devices">
+                <span>◇</span>
+                <p>No devices added yet.</p>
+                <small>Your devices will appear here.</small>
+            </div>
+        </div>
+   <!-- NEXUS DEVICE INTELLIGENCE -->
+
+<div id="device-details" class="device-details hidden">
+
+    <div class="details-header">
+        <span class="section-tag">DEVICE INTELLIGENCE</span>
+        <h3>Device Profile</h3>
+        <p>Device identity and information</p>
+    </div>
+
+    <div class="device-profile-icon">
+        ◈
+    </div>
+
+    <h2 id="details-device-name">Device Name</h2>
+
+    <div class="details-information">
+
+        <div class="detail-row">
+            <span>Device Category</span>
+            <strong id="details-device-type">Not available</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Device ID</span>
+            <strong id="details-device-id">Not available</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Management Status</span>
+            <strong class="device-status">Registered</strong>
+        </div>
+
+    </div>
+<!-- NEXUS DEVICE HEALTH -->
+
+<div class="device-health">
+
+    <div class="health-heading">
+        <span class="section-tag">NEXUS MONITORING</span>
+        <h3>Device Health</h3>
+        <p>Device performance overview</p>
+    </div>
+
+    <div class="health-card">
+        <span>Battery Level</span>
+        <strong id="device-battery">--%</strong>
+        <div class="health-bar">
+            <div id="battery-fill"></div>
+        </div>
+    </div>
+
+    <div class="health-card">
+        <span>Connection Status</span>
+        <strong id="device-connection">Unknown</strong>
+    </div>
+
+    <div class="health-card">
+        <span>Signal Strength</span>
+        <strong id="device-signal">Unknown</strong>
+    </div>
+
+    <div class="health-card">
+        <span>Last Activity</span>
+        <strong id="device-activity">Not available</strong>
+    </div>
+
+</div>
+    <button id="close-device-details" type="button">
+        CLOSE PROFILE
+    </button>
+<!-- NEXUS DEVICE COMMAND CENTER -->
+
+<div class="command-center">
+
+    <div class="command-heading">
+        <span class="section-tag">NEXUS CONTROL SYSTEM</span>
+        <h3>Device Command Center</h3>
+        <p>Manage your device operations.</p>
+    </div>
+
+    <div class="command-grid">
+
+        <button class="command-btn" data-command="sync">
+            <span>⟳</span>
+            DEVICE SYNC
+        </button>
+
+        <button class="command-btn" data-command="locate">
+            <span>◎</span>
+            DEVICE LOCATOR
+        </button>
+
+        <button class="command-btn" data-command="power">
+            <span>ϟ</span>
+            POWER STATUS
+        </button>
+
+        <button class="command-btn" data-command="refresh">
+            <span>↻</span>
+            SYSTEM REFRESH
+        </button>
+
+    </div>
+
+    <div class="command-response" id="command-response">
+        <span class="online-dot"></span>
+        NEXUS COMMAND SYSTEM READY
+    </div>
+
+    <div class="command-history">
+        <h4>Command History</h4>
+        <div id="command-history-list">
+            <p>No commands executed yet.</p>
+        </div>
+    </div>
+
+</div>
+</div> </div>
+
+</section>
+<!-- NEXUS INTELLIGENCE CORE -->
+
+<section class="intelligence-section" id="nexus-intelligence">
+
+    <div class="section-heading">
+        <span class="section-tag">NEXUS ARTIFICIAL INTELLIGENCE</span>
+        <h2>Intelligence Core</h2>
+        <p>Your central interface for intelligent commands.</p>
+    </div>
+
+    <div class="ai-status">
+        <span class="online-dot"></span>
+        NEXUS CORE INITIALIZED
+    </div>
+
+    <div class="ai-orb">
+        <div class="ai-orb-inner">N</div>
+    </div>
+
+    <div class="ai-chat-window" id="ai-chat-window">
+        <div class="ai-message system-message">
+            NEXUS: Hello. I am ready to receive your commands.
+        </div>
+    </div>
+
+    <div class="ai-input-area">
+        <input
+            type="text"
+            id="ai-user-input"
+            placeholder="Ask NEXUS something..."
+        >
+
+        <button id="ai-send-btn" type="button">
+            SEND
+        </button>
+    </div>
+
+    <p class="ai-disclaimer">
+        NEXUS demonstration intelligence interface.
+    </p>
+
+</section>
+        <footer>
+            NEXUS TECHNOLOGY © 2026
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

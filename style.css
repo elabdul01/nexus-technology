@@ -1,0 +1,1041 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080B14;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* INTRO SCREEN */
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #111D38, #080B14 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.nexus-orb {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orb-core {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #FFFFFF, #57CFFF 30%, #5142D9 70%, #10152D);
+    box-shadow: 0 0 30px #268CFF, 0 0 80px #563DFF;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.orb-ring {
+    position: absolute;
+    border: 2px solid rgba(76, 183, 255, 0.65);
+    border-radius: 50%;
+    box-shadow: 0 0 15px #268CFF;
+}
+
+.ring-one {
+    width: 150px;
+    height: 150px;
+    animation: rotate 5s linear infinite;
+    border-top-color: #A47CFF;
+}
+
+.ring-two {
+    width: 185px;
+    height: 185px;
+    border-right-color: #A47CFF;
+    animation: rotate 8s linear infinite reverse;
+}
+
+.intro-title {
+    margin-top: 35px;
+    font-size: 38px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px #39BFFF;
+}
+
+.intro-subtitle {
+    margin-top: 12px;
+    color: #8EA8CF;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.loading-line {
+    margin-top: 45px;
+    width: 180px;
+    height: 3px;
+    background: #202B43;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0;
+    height: 100%;
+    background: #48C7FF;
+    box-shadow: 0 0 12px #48C7FF;
+    animation: load 3s linear forwards;
+}
+
+.loading-text {
+    margin-top: 14px;
+    font-size: 9px;
+    color: #7186A9;
+    letter-spacing: 2px;
+}
+
+/* DASHBOARD */
+
+#app-screen {
+    min-height: 100vh;
+    padding: 22px;
+    background: radial-gradient(ellipse at top, #142443, #080B14 65%);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid #26334B;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.brand-icon {
+    color: #57CFFF;
+    font-size: 28px;
+}
+
+.system-status {
+    color: #56E5B0;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.welcome {
+    margin-top: 45px;
+}
+
+.welcome > p:first-child {
+    color: #7D9ABD;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    margin-top: 17px;
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.welcome h1 span {
+    color: #55C7FF;
+    text-shadow: 0 0 18px #268CFF;
+}
+
+.welcome-description {
+    margin-top: 15px;
+    color: #91A0BA;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+.core-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.dashboard-orb {
+    width: 160px;
+    height: 160px;
+}
+
+.dashboard-orb .orb-core {
+    width: 75px;
+    height: 75px;
+}
+
+.dashboard-orb .ring-one {
+    width: 125px;
+    height: 125px;
+}
+
+.dashboard-orb .ring-two {
+    width: 155px;
+    height: 155px;
+}
+
+.core-label {
+    margin-top: 15px;
+    color: #65CFFF;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.core-status {
+    margin-top: 7px;
+    color: #7E91AF;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* FEATURE CARDS */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    padding: 20px 15px;
+    background: rgba(24, 37, 62, 0.7);
+    border: 1px solid rgba(84, 164, 255, 0.2);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.feature-card:active {
+    transform: scale(0.96);
+    border-color: #58C8FF;
+}
+
+.feature-card span {
+    color: #65CFFF;
+    font-size: 27px;
+}
+
+.feature-card h3 {
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.feature-card p {
+    margin-top: 7px;
+    font-size: 10px;
+    color: #91A0BA;
+}
+
+footer {
+    text-align: center;
+    color: #52627D;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+    padding-bottom: 20px;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.12);
+        filter: brightness(1.4);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes load {
+    to {
+        width: 100%;
+    }
+}
+
+/* =================================
+   NEXUS IDENTITY SYSTEM
+================================= */
+
+#auth-screen {
+    min-height: 100vh;
+    padding: 35px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at top, #17294b, transparent 65%),
+        #080B14;
+}
+
+.auth-logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #65CFFF;
+    text-shadow: 0 0 20px #268CFF;
+}
+
+.auth-orb {
+    width: 105px;
+    height: 105px;
+    margin: 25px 0;
+    border: 2px solid #55C7FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px #268CFF,
+                inset 0 0 25px #563DFF;
+    animation: pulse 3s infinite;
+}
+
+.auth-orb-core {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+        white, #55C7FF, #563DFF);
+    box-shadow: 0 0 30px #55C7FF;
+}
+
+#auth-heading {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+#auth-description {
+    color: #91A0BA;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs {
+    display: flex;
+    width: 100%;
+    max-width: 390px;
+    background: #131E33;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 13px 5px;
+    border: none;
+    border-radius: 9px;
+    color: #91A0BA;
+    background: transparent;
+    font-size: 13px;
+}
+
+.auth-tabs .active-tab {
+    background: linear-gradient(120deg, #176BCB, #6345CF);
+    color: white;
+}
+
+#auth-form {
+    width: 100%;
+    max-width: 390px;
+}
+
+.auth-field {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-field label {
+    color: #A9B9D4;
+    font-size: 12px;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 16px;
+    background: rgba(25, 39, 65, 0.85);
+    border: 1px solid #304765;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-field input:focus {
+    border-color: #55C7FF;
+    box-shadow: 0 0 12px rgba(85, 199, 255, 0.2);
+}
+
+.auth-field input::placeholder {
+    color: #667895;
+}
+
+#show-password {
+    display: block;
+    margin: 0 0 20px auto;
+    border: none;
+    background: transparent;
+    color: #65CFFF;
+    font-size: 12px;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #1685E9, #6544D8);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(38, 140, 255, 0.3);
+}
+
+#auth-message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: #65CFFF;
+    max-width: 390px;
+}
+
+.auth-footer {
+    margin-top: 30px;
+    color: #627895;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+@media (max-width: 360px) {
+    #auth-screen {
+        padding: 25px 16px;
+    }
+
+    #auth-heading {
+        font-size: 23px;
+    }
+}
+/* NEXUS DEVICE LINK */
+
+.device-section {
+    margin-top: 60px;
+    padding: 30px 20px;
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(10, 18, 35, 0.75);
+    box-shadow: 0 0 25px rgba(0, 120, 255, 0.08);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-tag {
+    color: #00c8ff;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: #ffffff;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #9baecb;
+}
+
+.device-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    background: rgba(0, 100, 180, 0.1);
+    border: 1px solid rgba(0, 180, 255, 0.15);
+}
+
+.summary-number {
+    font-size: 35px;
+    color: #00c8ff;
+    font-weight: bold;
+}
+
+.device-summary p {
+    color: #9baecb;
+    margin: 5px 0 0;
+}
+
+.connection-indicator {
+    color: #8da9c8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #00e5a0;
+    box-shadow: 0 0 10px #00e5a0;
+}
+
+.device-form {
+    padding: 22px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(120, 160, 255, 0.15);
+}
+
+.device-form h3,
+.device-list-section h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.device-form label {
+    display: block;
+    color: #9baecb;
+    margin: 15px 0 8px;
+    font-size: 13px;
+}
+
+.device-form input,
+.device-form select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 180, 255, 0.25);
+    background: #101b30;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+}
+
+.device-form input:focus,
+.device-form select:focus {
+    border-color: #00c8ff;
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.15);
+}
+
+#add-device-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #007bff, #792cff);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#add-device-btn:active {
+    transform: scale(0.98);
+}
+
+#device-message {
+    color: #00d9ff;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.device-list-section {
+    margin-top: 35px;
+}
+
+.empty-devices {
+    padding: 30px 15px;
+    text-align: center;
+    border: 1px dashed rgba(0, 180, 255, 0.3);
+    border-radius: 12px;
+    color: #8da9c8;
+}
+
+.empty-devices span {
+    font-size: 35px;
+    color: #00c8ff;
+}
+
+.empty-devices small {
+    color: #647b9c;
+}
+
+.device-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: rgba(0, 120, 255, 0.08);
+    border: 1px solid rgba(0, 180, 255, 0.2);
+}
+
+.device-info {
+    color: #ffffff;
+}
+
+.device-info small {
+    display: block;
+    color: #00c8ff;
+    margin-top: 6px;
+}
+
+.device-remove {
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 80, 100, 0.4);
+    border-radius: 8px;
+    background: transparent;
+    color: #ff7185;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .device-section {
+        padding: 20px 12px;
+    }
+
+    .device-summary {
+        padding: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .device-form {
+        padding: 16px;
+    }
+}/* NEXUS DEVICE INTELLIGENCE */
+
+.device-details {
+    margin-top: 30px;
+    padding: 25px 18px;
+    text-align: center;
+    border: 1px solid rgba(0, 200, 255, 0.35);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(10, 30, 60, 0.95),
+        rgba(22, 15, 55, 0.95)
+    );
+    box-shadow: 0 0 25px rgba(0, 150, 255, 0.12);
+    animation: profileGlow 3s infinite alternate;
+}
+
+@keyframes profileGlow {
+    from {
+        box-shadow: 0 0 12px rgba(0, 150, 255, 0.12);
+    }
+    to {
+        box-shadow: 0 0 28px rgba(100, 50, 255, 0.25);
+    }
+}
+
+.details-header h3 {
+    color: #ffffff;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.details-header p {
+    color: #9baecb;
+    font-size: 13px;
+}
+
+.device-profile-icon {
+    width: 90px;
+    height: 90px;
+    margin: 25px auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 45px;
+    color: #00d9ff;
+    border: 2px solid #00c8ff;
+    background: rgba(0, 150, 255, 0.12);
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
+}
+
+#details-device-name {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.details-information {
+    text-align: left;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(100, 150, 255, 0.15);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(150, 180, 255, 0.12);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: #91a7c7;
+    font-size: 12px;
+}
+
+.detail-row strong {
+    color: #00d9ff;
+    font-size: 12px;
+    text-align: right;
+}
+
+.device-status {
+    color: #00e5a0 !important;
+}
+
+#close-device-details {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border: 1px solid rgba(0, 200, 255, 0.4);
+    border-radius: 10px;
+    background: transparent;
+    color: #00d9ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#close-device-details:active {
+    transform: scale(0.98);
+}
+/* NEXUS DEVICE HEALTH */
+
+.device-health {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 16px;
+    background: rgba(0, 100, 180, 0.07);
+}
+
+.health-heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.health-heading h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.health-heading p {
+    color: #91a7c7;
+    font-size: 13px;
+}
+
+.health-card {
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 180, 255, 0.15);
+}
+
+.health-card span {
+    display: block;
+    color: #91a7c7;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.health-card strong {
+    color: #00d9ff;
+    font-size: 17px;
+}
+
+.health-bar {
+    width: 100%;
+    height: 8px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: #182943;
+    overflow: hidden;
+}
+
+#battery-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #007bff, #00e5a0);
+    transition: width 0.5s ease;
+}
+/* NEXUS DEVICE COMMAND CENTER */
+
+.command-center {
+    margin-top: 30px;
+    padding: 22px;
+    background: rgba(12, 20, 40, 0.75);
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.08);
+}
+
+.command-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.command-heading h3 {
+    color: #ffffff;
+    margin: 10px 0;
+}
+
+.command-heading p {
+    color: #9daec9;
+    font-size: 13px;
+}
+
+.command-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.command-btn {
+    padding: 17px 10px;
+    background: rgba(0, 150, 255, 0.08);
+    border: 1px solid rgba(0, 200, 255, 0.35);
+    border-radius: 12px;
+    color: #dffaff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.command-btn span {
+    display: block;
+    font-size: 25px;
+    color: #00d9ff;
+    margin-bottom: 8px;
+}
+
+.command-btn:active {
+    transform: scale(0.96);
+    background: rgba(0, 200, 255, 0.2);
+}
+
+.command-response {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(0, 200, 255, 0.06);
+    border-radius: 10px;
+    color: #00e5ff;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.command-history {
+    margin-top: 22px;
+}
+
+.command-history h4 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+#command-history-list p {
+    color: #899bb5;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+@media (max-width: 400px) {
+    .command-center {
+        padding: 15px;
+    }
+
+    .command-btn {
+        font-size: 10px;
+        padding: 14px 6px;
+    }
+}
+/* NEXUS INTELLIGENCE CORE */
+
+.intelligence-section {
+    margin-top: 35px;
+    padding: 22px;
+    background: rgba(8, 15, 35, 0.85);
+    border: 1px solid rgba(0, 200, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 180, 255, 0.08);
+}
+
+.ai-status {
+    text-align: center;
+    color: #00e5ff;
+    font-size: 11px;
+    margin: 20px 0;
+}
+
+.ai-orb {
+    width: 110px;
+    height: 110px;
+    margin: 25px auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #163e80, #080d20 70%);
+    border: 2px solid #00d9ff;
+    box-shadow: 0 0 20px #007bff, inset 0 0 20px #007bff;
+    animation: nexusPulse 3s infinite ease-in-out;
+}
+
+.ai-orb-inner {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+@keyframes nexusPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px #007bff;
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 35px #00d9ff;
+    }
+}
+
+.ai-chat-window {
+    min-height: 170px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    border-radius: 12px;
+}
+
+.ai-message {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.system-message {
+    color: #00e5ff;
+    background: rgba(0, 150, 255, 0.1);
+}
+
+.user-message {
+    color: #ffffff;
+    background: rgba(120, 70, 255, 0.18);
+    text-align: right;
+}
+
+.ai-input-area {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+#ai-user-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #101a30;
+    border: 1px solid rgba(0, 200, 255, 0.4);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+#ai-send-btn {
+    padding: 12px 17px;
+    background: linear-gradient(135deg, #007bff, #713cff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ai-disclaimer {
+    text-align: center;
+    color: #8293ad;
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+@media (max-width: 400px) {
+    .intelligence-section {
+        padding: 14px;
+    }
+
+    #ai-send-btn {
+        padding: 10px;
+    }
+}
