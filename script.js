@@ -336,54 +336,51 @@ function nexusAddMessage(message, className) {
     nexusAiChat.scrollTop = nexusAiChat.scrollHeight;
 }
 
-function nexusProcessCommand() {
+
+async function nexusProcessCommand() {
     const userMessage = nexusAiInput.value.trim();
 
-    if (!userMessage) return;
+    if (!userMessage || nexusAiSend.disabled) return;
 
     nexusAddMessage("YOU: " + userMessage, "user-message");
 
-    const command = userMessage.toLowerCase();
-    let response = "";
-
-    if (command.includes("hello") || command.includes("hi")) {
-        response = "Hello! I am NEXUS. How can I assist you today?";
-    }
-
-    else if (command.includes("your name")) {
-        response = "I am NEXUS, your intelligent technology interface.";
-    }
-
-    else if (command.includes("help")) {
-        response = "You can ask me about NEXUS, your registered devices, or available commands.";
-    }
-
-    else if (command.includes("device")) {
-        response = "You currently have " + connectedDevices.length +
-            " registered device(s) in this session.";
-    }
-
-    else if (command.includes("time")) {
-        response = "The current time on this device is " +
-            new Date().toLocaleTimeString() + ".";
-    }
-
-    else if (command.includes("date")) {
-        response = "Today's date is " +
-            new Date().toLocaleDateString() + ".";
-    }
-
-    else if (command.includes("who are you")) {
-        response = "I am NEXUS, a technology platform prototype being developed to connect intelligent services and devices.";
-    }
-
-    else {
-        response = "I received your message. My current prototype can answer a limited set of commands. More intelligence will be added through AI integration.";
-    }
-
-    nexusAddMessage("NEXUS: " + response, "system-message");
-
     nexusAiInput.value = "";
+    nexusAiSend.disabled = true;
+
+    try {
+        const response = await fetch(
+            "/.netlify/functions/nexus-ai",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: userMessage
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed.");
+        }
+
+        nexusAddMessage(
+            "NEXUS: " + data.reply,
+            "system-message"
+        );
+
+    } catch (error) {
+        nexusAddMessage(
+            "NEXUS: Sorry, I couldn't connect to the AI service. Please try again.",
+            "system-message"
+        );
+
+    } finally {
+        nexusAiSend.disabled = false;
+    }
 }
 
 nexusAiSend.addEventListener("click", nexusProcessCommand);
